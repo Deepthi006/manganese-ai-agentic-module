@@ -1,0 +1,226 @@
+{
+  "project": "Multimodal AI-Based Manganese Exploration",
+  "stage": "Stage 2 \u2014 Synthetic Data Generation",
+  "synthesizer": "ZoneHierarchicalGaussianCopula (per-zone GaussianCopula on pooled grade-cluster and rock-effect transforms)",
+  "n_synthetic_rows": 500,
+  "n_training_rows": 500,
+  "random_seed": 42,
+  "sdv_sampling_seed": 73251,
+  "seed_note": "random_seed is the project seed (used for CTGAN training and the simulation_seed column). GaussianCopula sampling is seeded by SDV itself with sdv_sampling_seed.",
+  "sdv_version": "1.11.0",
+  "model_file": "data/synthetic/synthesizer_model.pkl",
+  "generated_at": "2026-11-30T07:55:25Z",
+  "disclaimer": "ALL RECORDS ARE SYNTHETICALLY GENERATED from a simulated seed dataset. They do NOT represent real geological field measurements and must not be used for real mineral exploration decisions.",
+  "columns": [
+    "location_id",
+    "geological_zone",
+    "latitude",
+    "longitude",
+    "rock_type",
+    "exploration_stage",
+    "depth_to_ore_m",
+    "iron_content_pct",
+    "manganese_grade_pct",
+    "magnetic_intensity_nT",
+    "prospectivity_score",
+    "estimated_tonnage_Mt",
+    "resource_uncertainty_pct",
+    "predicted_production_kt_yr",
+    "expected_demand_kt_yr",
+    "supply_risk_flag",
+    "data_source",
+    "generated_at",
+    "simulation_seed"
+  ],
+  "synthesizer_selection_rationale": "GaussianCopulaSynthesizer was chosen as the primary synthesizer because 500 training records are at the lower bound for reliable CTGAN training. Gaussian copula provides better statistical fidelity and reproducibility for small tabular datasets.",
+  "strategy": "zone_hierarchical",
+  "zone_training_counts": {
+    "Bastar_Craton": 153,
+    "Chindwara_Belt": 79,
+    "Dhalbhum_Formation": 109,
+    "Eastern_Ghats_Belt": 114,
+    "Vizag_Shelf": 45
+  },
+  "zone_quotas": {
+    "Bastar_Craton": 153,
+    "Chindwara_Belt": 79,
+    "Dhalbhum_Formation": 109,
+    "Eastern_Ghats_Belt": 114,
+    "Vizag_Shelf": 45
+  },
+  "zone_sampling_stats": {
+    "Bastar_Craton": {
+      "quota": 153,
+      "drawn": 460,
+      "accepted": 200,
+      "acceptance_rate": 0.4348,
+      "clusters": {
+        "high": {
+          "quota": 114,
+          "drawn": 230,
+          "accepted": 151
+        },
+        "low": {
+          "quota": 39,
+          "drawn": 230,
+          "accepted": 49
+        }
+      }
+    },
+    "Chindwara_Belt": {
+      "quota": 79,
+      "drawn": 238,
+      "accepted": 100,
+      "acceptance_rate": 0.4202,
+      "clusters": {
+        "high": {
+          "quota": 29,
+          "drawn": 119,
+          "accepted": 43
+        },
+        "low": {
+          "quota": 50,
+          "drawn": 119,
+          "accepted": 57
+        }
+      }
+    },
+    "Dhalbhum_Formation": {
+      "quota": 109,
+      "drawn": 328,
+      "accepted": 141,
+      "acceptance_rate": 0.4299,
+      "clusters": {
+        "high": {
+          "quota": 58,
+          "drawn": 164,
+          "accepted": 76
+        },
+        "low": {
+          "quota": 51,
+          "drawn": 164,
+          "accepted": 65
+        }
+      }
+    },
+    "Eastern_Ghats_Belt": {
+      "quota": 114,
+      "drawn": 342,
+      "accepted": 170,
+      "acceptance_rate": 0.4971,
+      "clusters": {
+        "high": {
+          "quota": 69,
+          "drawn": 171,
+          "accepted": 104
+        },
+        "low": {
+          "quota": 45,
+          "drawn": 171,
+          "accepted": 66
+        }
+      }
+    },
+    "Vizag_Shelf": {
+      "quota": 45,
+      "drawn": 136,
+      "accepted": 64,
+      "acceptance_rate": 0.4706,
+      "clusters": {
+        "high": {
+          "quota": 14,
+          "drawn": 68,
+          "accepted": 21
+        },
+        "low": {
+          "quota": 31,
+          "drawn": 68,
+          "accepted": 43
+        }
+      }
+    }
+  },
+  "range_handling": "rejection sampling within each zone's observed [min, max]; no clamping",
+  "hierarchical_level1": {
+    "grade_clusters": {
+      "split": 22.612000000000002,
+      "low_max": 18.386,
+      "high_min": 26.838,
+      "gap": 8.452000000000002,
+      "next_gap": 0.3210000000000015,
+      "centres": {
+        "low": 16.054370370370368,
+        "high": 29.585904929577467
+      }
+    },
+    "rock_effect_columns": [
+      "magnetic_intensity_nT",
+      "prospectivity_score"
+    ],
+    "rock_means": {
+      "magnetic_intensity_nT": {
+        "Banded Iron Formation (BIF)": 342.07,
+        "Ferruginous Quartzite": 147.107,
+        "Gneiss": 118.441,
+        "Gondite": 359.887,
+        "Laterite": 150.565,
+        "Metasediment": 154.678,
+        "Phyllite with Mn-oxide": 154.146
+      },
+      "prospectivity_score": {
+        "Banded Iron Formation (BIF)": 43.817,
+        "Ferruginous Quartzite": 35.556,
+        "Gneiss": 35.901,
+        "Gondite": 45.447,
+        "Laterite": 36.11,
+        "Metasediment": 38.433,
+        "Phyllite with Mn-oxide": 36.247
+      }
+    },
+    "rock_scaled_columns": [
+      "magnetic_intensity_nT"
+    ],
+    "rock_sds": {
+      "magnetic_intensity_nT": {
+        "Banded Iron Formation (BIF)": 86.163,
+        "Ferruginous Quartzite": 61.674,
+        "Gneiss": 58.987,
+        "Gondite": 84.937,
+        "Laterite": 59.988,
+        "Metasediment": 62.408,
+        "Phyllite with Mn-oxide": 52.664
+      }
+    },
+    "cluster_effect_columns": [
+      "prospectivity_score"
+    ],
+    "cluster_means": {
+      "prospectivity_score": {
+        "high": 6.252,
+        "low": -8.378
+      }
+    },
+    "zone_cluster_counts": {
+      "Bastar_Craton": {
+        "high": 114,
+        "low": 39
+      },
+      "Chindwara_Belt": {
+        "low": 50,
+        "high": 29
+      },
+      "Dhalbhum_Formation": {
+        "high": 58,
+        "low": 51
+      },
+      "Eastern_Ghats_Belt": {
+        "high": 69,
+        "low": 45
+      },
+      "Vizag_Shelf": {
+        "low": 31,
+        "high": 14
+      }
+    }
+  }
+}

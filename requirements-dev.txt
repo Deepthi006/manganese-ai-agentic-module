@@ -1,0 +1,7 @@
+# Development / testing (main environment)
+-r requirements.txt
+pytest>=8,<10
+# generative_ai/quality_evaluation.py imports these; its non-SDV tests run in the main environment.
+# Not needed by the deployed dashboard (it only reads the saved Stage 2 plots/reports).
+matplotlib>=3.8,<4
+seaborn>=0.13,<0.14

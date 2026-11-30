@@ -1,0 +1,965 @@
+{
+  "report_type": "REAL_BHARVELI_DECISION_REPORT",
+  "data_mode": "REAL_BHARVELI",
+  "engine_version": "1.0.0",
+  "generated_at": "2026-11-30T13:52:34.433454+00:00",
+  "stage4_run_id": "REAL-20261130T135234Z",
+  "scenario": "baseline",
+  "weights": {
+    "prospectivity": 0.35,
+    "geologic_setting": 0.2,
+    "surface_analogue": 0.2,
+    "certainty": 0.1,
+    "brownfield_proximity": 0.1,
+    "evidence_completeness": 0.05
+  },
+  "criteria_explained": {
+    "prospectivity": "Team model prospectivity score (relative percentile within the study area; uncalibrated).",
+    "geologic_setting": "Team geologic-setting sub-score (structural / terrain setting similarity).",
+    "surface_analogue": "Team surface-analogue sub-score (spectral / SAR similarity to known workings).",
+    "certainty": "1 \u2212 model uncertainty (higher = the team model is more certain).",
+    "brownfield_proximity": "Closeness to the mapped MOIL working (1 at the working, 0 at \u2265 5 km).",
+    "evidence_completeness": "Share of supported evidence fields present for the target (incl. SHAP drivers)."
+  },
+  "tier_rules": {
+    "TIER_1_FOLLOW_UP": "median Monte-Carlo rank \u2264 5",
+    "TIER_2_FOLLOW_UP": "median Monte-Carlo rank 6\u201310",
+    "TIER_3_LOW_RELATIVE_EVIDENCE": "median Monte-Carlo rank > 10"
+  },
+  "evidence_not_used": [
+    "manganese_grade_pct",
+    "estimated_tonnage_Mt",
+    "resource_category",
+    "depth_to_ore_m",
+    "magnetic_intensity_nT",
+    "production / demand"
+  ],
+  "provenance": {
+    "data_mode": "REAL_BHARVELI",
+    "source_file": "incoming_team_data/processed/vectors/prospectivity_targets.geojson",
+    "source_file_relative": "incoming_team_data/processed/vectors/prospectivity_targets.geojson",
+    "source_sha256": "607f4b87394d4cbf261af4b736abb8cbbc0ec0775455c571453d48ea409bcedb",
+    "source_size_bytes": 162282,
+    "source_modified_utc": "2026-11-30T09:22:52.479541+00:00",
+    "n_features_in_source": 15,
+    "n_targets_valid": 15,
+    "n_targets_excluded": 0,
+    "study_area_id": "BHARWELI_PILOT_01",
+    "model_version": "d2-pu-ensemble-v2-no-abs-elevation",
+    "dataset_version": "d1-real-v1.0.0",
+    "score_semantics": "relative prospectivity percentile (0-1); uncalibrated; positive-unlabelled training",
+    "model_confidence": "low (spatial validation weak)",
+    "crs": "EPSG:4326",
+    "adapter": "integration/bharveli_adapter.py",
+    "adapter_version": "1.0.0",
+    "loaded_at_utc": "2026-11-30T13:52:34.405912+00:00",
+    "read_only": true,
+    "upstream_sources": "Sentinel-2 L2A, Sentinel-1 RTC, Copernicus DEM GLO-30 (team pipeline)"
+  },
+  "ranked_targets": [
+    {
+      "target_id": "TGT_001",
+      "composite_score": 0.947887,
+      "criteria": {
+        "prospectivity": 0.942034900188446,
+        "geologic_setting": 0.9340923514037694,
+        "surface_analogue": 0.9499775368274084,
+        "certainty": 0.9637308493256569,
+        "brownfield_proximity": 0.9498801436554334,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.329712,
+        "geologic_setting": 0.186818,
+        "surface_analogue": 0.189996,
+        "certainty": 0.096373,
+        "brownfield_proximity": 0.094988,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.942034900188446,
+      "uncertainty": 0.03626915067434311,
+      "rank": 1,
+      "rank_stability": {
+        "median_rank": 3.0,
+        "rank_p05": 1,
+        "rank_p95": 5,
+        "top1_frequency": 0.2495,
+        "top5_frequency": 0.9815
+      },
+      "rank_uncertain": false,
+      "decision_tier": "TIER_1_FOLLOW_UP",
+      "area_ha": 7.0,
+      "dist_to_known_working_m": 250.59928172283335,
+      "centroid": [
+        80.23728063510065,
+        21.849400404426383
+      ],
+      "geological_explanation": "TGT_001 is #1 of 15 by prospectivity score (0.9420, relative percentile). Supporting evidence: strongest support is structural (lineament_density, SHAP +1.916); geologic-setting score 0.934 is at or above the portfolio median (0.933); surface-analogue score 0.950 is at or above the portfolio median (0.944); lies 251 m from the known MOIL working (same mineralised setting likely). Cautions: largest negative contribution: tpi_m (SHAP -0.436, terrain). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "FIELD_VERIFICATION_AND_MAPPING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_002",
+      "composite_score": 0.946294,
+      "criteria": {
+        "prospectivity": 0.9416642189025879,
+        "geologic_setting": 0.9579256564090566,
+        "surface_analogue": 0.9254027557089598,
+        "certainty": 0.9505798332393169,
+        "brownfield_proximity": 0.9498801436554334,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.329582,
+        "geologic_setting": 0.191585,
+        "surface_analogue": 0.185081,
+        "certainty": 0.095058,
+        "brownfield_proximity": 0.094988,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9416642189025879,
+      "uncertainty": 0.04942016676068306,
+      "rank": 2,
+      "rank_stability": {
+        "median_rank": 3.0,
+        "rank_p05": 1,
+        "rank_p95": 6,
+        "top1_frequency": 0.2685,
+        "top5_frequency": 0.9485
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_1_FOLLOW_UP",
+      "area_ha": 46.96,
+      "dist_to_known_working_m": 250.59928172283335,
+      "centroid": [
+        80.2295486329649,
+        21.865022264627143
+      ],
+      "geological_explanation": "TGT_002 is #2 of 15 by prospectivity score (0.9417, relative percentile). Supporting evidence: strongest support is structural (lineament_density, SHAP +2.131); geologic-setting score 0.958 is at or above the portfolio median (0.933); lies 251 m from the known MOIL working (same mineralised setting likely). Cautions: model uncertainty 0.049 is above the portfolio median (0.042); largest negative contribution: B08 (SHAP -0.830, optical). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "FIELD_VERIFICATION_AND_MAPPING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_003",
+      "composite_score": 0.945433,
+      "criteria": {
+        "prospectivity": 0.940086305141449,
+        "geologic_setting": 0.9353252381767699,
+        "surface_analogue": 0.9448472456262121,
+        "certainty": 0.9538141340017319,
+        "brownfield_proximity": 0.9498801436554334,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.32903,
+        "geologic_setting": 0.187065,
+        "surface_analogue": 0.188969,
+        "certainty": 0.095381,
+        "brownfield_proximity": 0.094988,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.940086305141449,
+      "uncertainty": 0.04618586599826813,
+      "rank": 3,
+      "rank_stability": {
+        "median_rank": 3.0,
+        "rank_p05": 1,
+        "rank_p95": 6,
+        "top1_frequency": 0.206,
+        "top5_frequency": 0.937
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_1_FOLLOW_UP",
+      "area_ha": 22.16,
+      "dist_to_known_working_m": 250.59928172283335,
+      "centroid": [
+        80.2412779577916,
+        21.86061386185301
+      ],
+      "geological_explanation": "TGT_003 is #3 of 15 by prospectivity score (0.9401, relative percentile). Supporting evidence: strongest support is structural (ene_lineament_density, SHAP +1.817); geologic-setting score 0.935 is at or above the portfolio median (0.933); surface-analogue score 0.945 is at or above the portfolio median (0.944); lies 251 m from the known MOIL working (same mineralised setting likely). Cautions: model uncertainty 0.046 is above the portfolio median (0.042); largest negative contribution: B08 (SHAP -0.719, optical). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "FIELD_VERIFICATION_AND_MAPPING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_009",
+      "composite_score": 0.94142,
+      "criteria": {
+        "prospectivity": 0.9348145723342896,
+        "geologic_setting": 0.920545101608594,
+        "surface_analogue": 0.9490840024539555,
+        "certainty": 0.9532135725021362,
+        "brownfield_proximity": 0.9498801436554334,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.327185,
+        "geologic_setting": 0.184109,
+        "surface_analogue": 0.189817,
+        "certainty": 0.095321,
+        "brownfield_proximity": 0.094988,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9348145723342896,
+      "uncertainty": 0.04678642749786377,
+      "rank": 4,
+      "rank_stability": {
+        "median_rank": 3.0,
+        "rank_p05": 1,
+        "rank_p95": 6,
+        "top1_frequency": 0.1495,
+        "top5_frequency": 0.9055
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_1_FOLLOW_UP",
+      "area_ha": 22.0,
+      "dist_to_known_working_m": 250.59928172283335,
+      "centroid": [
+        80.22984309026553,
+        21.84325781643882
+      ],
+      "geological_explanation": "TGT_009 is #9 of 15 by prospectivity score (0.9348, relative percentile). Supporting evidence: strongest support is structural (lineament_density, SHAP +2.098); surface-analogue score 0.949 is at or above the portfolio median (0.944); lies 251 m from the known MOIL working (same mineralised setting likely). Cautions: model uncertainty 0.047 is above the portfolio median (0.042); largest negative contribution: tpi_m (SHAP -0.421, terrain). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "FIELD_VERIFICATION_AND_MAPPING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_010",
+      "composite_score": 0.938275,
+      "criteria": {
+        "prospectivity": 0.9329319000244141,
+        "geologic_setting": 0.9184560043116602,
+        "surface_analogue": 0.9474077567765037,
+        "certainty": 0.9358761608600616,
+        "brownfield_proximity": 0.9498801436554334,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.326526,
+        "geologic_setting": 0.183691,
+        "surface_analogue": 0.189482,
+        "certainty": 0.093588,
+        "brownfield_proximity": 0.094988,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9329319000244141,
+      "uncertainty": 0.06412383913993835,
+      "rank": 5,
+      "rank_stability": {
+        "median_rank": 4.0,
+        "rank_p05": 1,
+        "rank_p95": 7,
+        "top1_frequency": 0.1265,
+        "top5_frequency": 0.792
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_1_FOLLOW_UP",
+      "area_ha": 2.68,
+      "dist_to_known_working_m": 250.59928172283335,
+      "centroid": [
+        80.23311772820436,
+        21.851801877288203
+      ],
+      "geological_explanation": "TGT_010 is #10 of 15 by prospectivity score (0.9329, relative percentile). Supporting evidence: strongest support is structural (lineament_density, SHAP +1.883); surface-analogue score 0.947 is at or above the portfolio median (0.944); lies 251 m from the known MOIL working (same mineralised setting likely). Cautions: model uncertainty 0.064 is above the portfolio median (0.042); largest negative contribution: tpi_m (SHAP -1.081, terrain). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "FIELD_VERIFICATION_AND_MAPPING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_006",
+      "composite_score": 0.91878,
+      "criteria": {
+        "prospectivity": 0.9369637966156006,
+        "geologic_setting": 0.9527838408117297,
+        "surface_analogue": 0.9211437385796497,
+        "certainty": 0.9667714200913906,
+        "brownfield_proximity": 0.6937974526559259,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.327937,
+        "geologic_setting": 0.190557,
+        "surface_analogue": 0.184229,
+        "certainty": 0.096677,
+        "brownfield_proximity": 0.06938,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9369637966156006,
+      "uncertainty": 0.03322857990860939,
+      "rank": 6,
+      "rank_stability": {
+        "median_rank": 6.0,
+        "rank_p05": 4,
+        "rank_p95": 8,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.3535
+      },
+      "rank_uncertain": false,
+      "decision_tier": "TIER_2_FOLLOW_UP",
+      "area_ha": 0.24,
+      "dist_to_known_working_m": 1531.012736720371,
+      "centroid": [
+        80.24717293521385,
+        21.869443695911254
+      ],
+      "geological_explanation": "TGT_006 is #6 of 15 by prospectivity score (0.9370, relative percentile). Supporting evidence: strongest support is structural (ene_lineament_density, SHAP +2.853); geologic-setting score 0.953 is at or above the portfolio median (0.933). Cautions: largest negative contribution: sar_texture (SHAP -0.918, sar); very small footprint (0.24 ha \u2248 6 pixels of 20 m). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "GEOCHEMICAL_SAMPLING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_007",
+      "composite_score": 0.903755,
+      "criteria": {
+        "prospectivity": 0.9360789656639099,
+        "geologic_setting": 0.9334786104998984,
+        "surface_analogue": 0.9386794073838425,
+        "certainty": 0.9597167335450649,
+        "brownfield_proximity": 0.5572269204208549,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.327628,
+        "geologic_setting": 0.186696,
+        "surface_analogue": 0.187736,
+        "certainty": 0.095972,
+        "brownfield_proximity": 0.055723,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9360789656639099,
+      "uncertainty": 0.040283266454935074,
+      "rank": 7,
+      "rank_stability": {
+        "median_rank": 7.0,
+        "rank_p05": 5,
+        "rank_p95": 10,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.0715
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_2_FOLLOW_UP",
+      "area_ha": 0.6,
+      "dist_to_known_working_m": 2213.8653978957254,
+      "centroid": [
+        80.25033730225759,
+        21.87510145220825
+      ],
+      "geological_explanation": "TGT_007 is #7 of 15 by prospectivity score (0.9361, relative percentile). Supporting evidence: strongest support is structural (ene_lineament_density, SHAP +2.644); geologic-setting score 0.933 is at or above the portfolio median (0.933). Cautions: largest negative contribution: tpi_m (SHAP -0.511, terrain); very small footprint (0.6 ha \u2248 15 pixels of 20 m). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "GEOCHEMICAL_SAMPLING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_011",
+      "composite_score": 0.892556,
+      "criteria": {
+        "prospectivity": 0.9326168298721313,
+        "geologic_setting": 0.9213259339772423,
+        "surface_analogue": 0.9439075198312759,
+        "certainty": 0.9629260301589966,
+        "brownfield_proximity": 0.46799999999999997,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.326416,
+        "geologic_setting": 0.184265,
+        "surface_analogue": 0.188782,
+        "certainty": 0.096293,
+        "brownfield_proximity": 0.0468,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9326168298721313,
+      "uncertainty": 0.03707396984100342,
+      "rank": 8,
+      "rank_stability": {
+        "median_rank": 8.0,
+        "rank_p05": 6,
+        "rank_p95": 11,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.0065
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_2_FOLLOW_UP",
+      "area_ha": 0.6,
+      "dist_to_known_working_m": 2660.0,
+      "centroid": [
+        80.2274895941424,
+        21.878525224742408
+      ],
+      "geological_explanation": "TGT_011 is #11 of 15 by prospectivity score (0.9326, relative percentile). Supporting evidence: strongest support is structural (ene_lineament_density, SHAP +1.571); surface-analogue score 0.944 is at or above the portfolio median (0.944). Cautions: largest negative contribution: tpi_m (SHAP -0.404, terrain); very small footprint (0.6 ha \u2248 15 pixels of 20 m). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "GEOCHEMICAL_SAMPLING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_012",
+      "composite_score": 0.886868,
+      "criteria": {
+        "prospectivity": 0.9316898584365845,
+        "geologic_setting": 0.8862603972440932,
+        "surface_analogue": 0.9771192233032587,
+        "certainty": 0.9451174400746822,
+        "brownfield_proximity": 0.4358865362358384,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.326091,
+        "geologic_setting": 0.177252,
+        "surface_analogue": 0.195424,
+        "certainty": 0.094512,
+        "brownfield_proximity": 0.043589,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9316898584365845,
+      "uncertainty": 0.054882559925317764,
+      "rank": 9,
+      "rank_stability": {
+        "median_rank": 9.0,
+        "rank_p05": 7,
+        "rank_p95": 13,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.004
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_2_FOLLOW_UP",
+      "area_ha": 1.0,
+      "dist_to_known_working_m": 2820.567318820808,
+      "centroid": [
+        80.27215917221385,
+        21.857964492250048
+      ],
+      "geological_explanation": "TGT_012 is #12 of 15 by prospectivity score (0.9317, relative percentile). Supporting evidence: strongest support is structural (ene_lineament_density, SHAP +1.476); surface-analogue score 0.977 is at or above the portfolio median (0.944). Cautions: model uncertainty 0.055 is above the portfolio median (0.042); largest negative contribution: lineament_density (SHAP -2.279, structure); sub-scores disagree (setting 0.886 vs analogue 0.977). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "GEOCHEMICAL_SAMPLING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_005",
+      "composite_score": 0.878215,
+      "criteria": {
+        "prospectivity": 0.9387097358703613,
+        "geologic_setting": 0.9487518409847621,
+        "surface_analogue": 0.928667561543814,
+        "certainty": 0.9578182697296143,
+        "brownfield_proximity": 0.2840111732715377,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.328548,
+        "geologic_setting": 0.18975,
+        "surface_analogue": 0.185734,
+        "certainty": 0.095782,
+        "brownfield_proximity": 0.028401,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9387097358703613,
+      "uncertainty": 0.04218173027038574,
+      "rank": 10,
+      "rank_stability": {
+        "median_rank": 10.0,
+        "rank_p05": 8,
+        "rank_p95": 13,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.0
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_2_FOLLOW_UP",
+      "area_ha": 8.44,
+      "dist_to_known_working_m": 3579.9441336423115,
+      "centroid": [
+        80.26672352219805,
+        21.823517534476252
+      ],
+      "geological_explanation": "TGT_005 is #5 of 15 by prospectivity score (0.9387, relative percentile). Supporting evidence: strongest support is structural (ene_lineament_density, SHAP +1.885); geologic-setting score 0.949 is at or above the portfolio median (0.933). Cautions: largest negative contribution: vh_vv_db (SHAP -0.228, sar). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "GEOCHEMICAL_SAMPLING",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_008",
+      "composite_score": 0.868379,
+      "criteria": {
+        "prospectivity": 0.9351059198379517,
+        "geologic_setting": 0.9730024425813745,
+        "surface_analogue": 0.8972095283610676,
+        "certainty": 0.948449619114399,
+        "brownfield_proximity": 0.22205398644893104,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.327287,
+        "geologic_setting": 0.1946,
+        "surface_analogue": 0.179442,
+        "certainty": 0.094845,
+        "brownfield_proximity": 0.022205,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9351059198379517,
+      "uncertainty": 0.051550380885601044,
+      "rank": 11,
+      "rank_stability": {
+        "median_rank": 12.0,
+        "rank_p05": 8,
+        "rank_p95": 15,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.0
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_3_LOW_RELATIVE_EVIDENCE",
+      "area_ha": 2.44,
+      "dist_to_known_working_m": 3889.730067755345,
+      "centroid": [
+        80.23016053814999,
+        21.8905231681404
+      ],
+      "geological_explanation": "TGT_008 is #8 of 15 by prospectivity score (0.9351, relative percentile). Supporting evidence: strongest support is structural (lineament_density, SHAP +2.687); geologic-setting score 0.973 is at or above the portfolio median (0.933). Cautions: model uncertainty 0.052 is above the portfolio median (0.042); largest negative contribution: B02 (SHAP -0.828, optical); sub-scores disagree (setting 0.973 vs analogue 0.897). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "DESK_REVIEW",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_013",
+      "composite_score": 0.866974,
+      "criteria": {
+        "prospectivity": 0.9311574697494507,
+        "geologic_setting": 0.9151976941815495,
+        "surface_analogue": 0.9471172535360919,
+        "certainty": 0.9502598457038403,
+        "brownfield_proximity": 0.2358010730182879,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.325905,
+        "geologic_setting": 0.18304,
+        "surface_analogue": 0.189423,
+        "certainty": 0.095026,
+        "brownfield_proximity": 0.02358,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9311574697494507,
+      "uncertainty": 0.049740154296159744,
+      "rank": 12,
+      "rank_stability": {
+        "median_rank": 12.0,
+        "rank_p05": 9,
+        "rank_p95": 15,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.0
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_3_LOW_RELATIVE_EVIDENCE",
+      "area_ha": 1.12,
+      "dist_to_known_working_m": 3820.9946349085603,
+      "centroid": [
+        80.20103311527757,
+        21.819898105574115
+      ],
+      "geological_explanation": "TGT_013 is #13 of 15 by prospectivity score (0.9312, relative percentile). Supporting evidence: strongest support is structural (ene_lineament_density, SHAP +2.781); surface-analogue score 0.947 is at or above the portfolio median (0.944). Cautions: model uncertainty 0.050 is above the portfolio median (0.042); largest negative contribution: oxide_dark_index (SHAP -0.362, optical). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "DESK_REVIEW",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_014",
+      "composite_score": 0.862421,
+      "criteria": {
+        "prospectivity": 0.9307827949523926,
+        "geologic_setting": 0.9167609554359639,
+        "surface_analogue": 0.9448046917573176,
+        "certainty": 0.957952756434679,
+        "brownfield_proximity": 0.18539334645486727,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.325774,
+        "geologic_setting": 0.183352,
+        "surface_analogue": 0.188961,
+        "certainty": 0.095795,
+        "brownfield_proximity": 0.018539,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9307827949523926,
+      "uncertainty": 0.04204724356532097,
+      "rank": 13,
+      "rank_stability": {
+        "median_rank": 12.0,
+        "rank_p05": 9,
+        "rank_p95": 15,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.0
+      },
+      "rank_uncertain": true,
+      "decision_tier": "TIER_3_LOW_RELATIVE_EVIDENCE",
+      "area_ha": 0.4,
+      "dist_to_known_working_m": 4073.033267725664,
+      "centroid": [
+        80.19886551982553,
+        21.819468158778832
+      ],
+      "geological_explanation": "TGT_014 is #14 of 15 by prospectivity score (0.9308, relative percentile). Supporting evidence: strongest support is structural (ene_lineament_density, SHAP +2.652); surface-analogue score 0.945 is at or above the portfolio median (0.944). Cautions: largest negative contribution: vh_db (SHAP -0.420, sar); very small footprint (0.4 ha \u2248 10 pixels of 20 m). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "DESK_REVIEW",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_004",
+      "composite_score": 0.851185,
+      "criteria": {
+        "prospectivity": 0.9389491081237793,
+        "geologic_setting": 0.9470028483986225,
+        "surface_analogue": 0.9308953554705258,
+        "certainty": 0.9635368548333645,
+        "brownfield_proximity": 0.006187140352873044,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.328632,
+        "geologic_setting": 0.189401,
+        "surface_analogue": 0.186179,
+        "certainty": 0.096354,
+        "brownfield_proximity": 0.000619,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9389491081237793,
+      "uncertainty": 0.03646314516663551,
+      "rank": 14,
+      "rank_stability": {
+        "median_rank": 14.0,
+        "rank_p05": 11,
+        "rank_p95": 15,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.0
+      },
+      "rank_uncertain": false,
+      "decision_tier": "TIER_3_LOW_RELATIVE_EVIDENCE",
+      "area_ha": 0.24,
+      "dist_to_known_working_m": 4969.064298235635,
+      "centroid": [
+        80.17654026628182,
+        21.854681505921306
+      ],
+      "geological_explanation": "TGT_004 is #4 of 15 by prospectivity score (0.9389, relative percentile). Supporting evidence: strongest support is structural (lineament_density, SHAP +2.656); geologic-setting score 0.947 is at or above the portfolio median (0.933). Cautions: largest negative contribution: clay_hydroxyl (SHAP -0.745, optical); very small footprint (0.24 ha \u2248 6 pixels of 20 m). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "DESK_REVIEW",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    },
+    {
+      "target_id": "TGT_015",
+      "composite_score": 0.848232,
+      "criteria": {
+        "prospectivity": 0.9299992918968201,
+        "geologic_setting": 0.9283396410381377,
+        "surface_analogue": 0.9316589859390951,
+        "certainty": 0.9637635163962841,
+        "brownfield_proximity": 0.04356495254512971,
+        "evidence_completeness": 1.0
+      },
+      "contributions": {
+        "prospectivity": 0.3255,
+        "geologic_setting": 0.185668,
+        "surface_analogue": 0.186332,
+        "certainty": 0.096376,
+        "brownfield_proximity": 0.004356,
+        "evidence_completeness": 0.05
+      },
+      "missing_criteria": [],
+      "prospectivity": 0.9299992918968201,
+      "uncertainty": 0.0362364836037159,
+      "rank": 15,
+      "rank_stability": {
+        "median_rank": 14.0,
+        "rank_p05": 11,
+        "rank_p95": 15,
+        "top1_frequency": 0.0,
+        "top5_frequency": 0.0
+      },
+      "rank_uncertain": false,
+      "decision_tier": "TIER_3_LOW_RELATIVE_EVIDENCE",
+      "area_ha": 4.44,
+      "dist_to_known_working_m": 4782.175237274351,
+      "centroid": [
+        80.17740356915826,
+        21.857238137743767
+      ],
+      "geological_explanation": "TGT_015 is #15 of 15 by prospectivity score (0.9300, relative percentile). Supporting evidence: strongest support is structural (lineament_density, SHAP +1.851). Cautions: largest negative contribution: B02 (SHAP -0.735, optical). These are satellite-proxy indicators, not mineral identification or assays.",
+      "recommended_action": "DESK_REVIEW",
+      "missing_evidence": [
+        "manganese_grade_pct",
+        "estimated_tonnage_Mt",
+        "resource_category",
+        "depth_to_ore_m",
+        "magnetic_intensity_nT",
+        "production / demand"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "review_required": true,
+      "drilling_authorised": false,
+      "reserve_status": "NOT_A_RESERVE \u2014 prospectivity hypothesis only"
+    }
+  ],
+  "summary": {
+    "n_targets": 15,
+    "tier_counts": {
+      "TIER_1_FOLLOW_UP": 5,
+      "TIER_2_FOLLOW_UP": 5,
+      "TIER_3_LOW_RELATIVE_EVIDENCE": 5
+    },
+    "top_target": "TGT_001",
+    "agreement_with_agent5": {
+      "spearman": 1.0,
+      "same_top1": true
+    }
+  },
+  "uncertainty": {
+    "method": "Monte-Carlo re-ranking, prospectivity ~ Normal(score, uncertainty), 2000 draws, seed 20261130",
+    "interpretation": "Rank stability under the team model's stated uncertainty \u2014 not a probability of manganese."
+  },
+  "sensitivity": [
+    {
+      "criterion": "prospectivity",
+      "change": "+20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "prospectivity",
+      "change": "-20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "geologic_setting",
+      "change": "+20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "geologic_setting",
+      "change": "-20%",
+      "spearman_vs_baseline": 0.9929,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "surface_analogue",
+      "change": "+20%",
+      "spearman_vs_baseline": 0.9964,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "surface_analogue",
+      "change": "-20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "certainty",
+      "change": "+20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "certainty",
+      "change": "-20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "brownfield_proximity",
+      "change": "+20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "brownfield_proximity",
+      "change": "-20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "evidence_completeness",
+      "change": "+20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    },
+    {
+      "criterion": "evidence_completeness",
+      "change": "-20%",
+      "spearman_vs_baseline": 1.0,
+      "top5_overlap": 5,
+      "new_top1": "TGT_001"
+    }
+  ],
+  "human_review": {
+    "required_for_all": true,
+    "pending": 15,
+    "drilling_authorised": false
+  },
+  "safety_statement": "Decision support only. Every target requires human geological review. Prospectivity is not a probability of manganese, targets are not reserves, and no drilling is authorised by this system."
+}

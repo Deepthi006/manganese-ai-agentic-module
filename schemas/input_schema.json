@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manganese AI Capstone — Standard Input Schema",
+  "description": "Defines the standard column contract for importing data from any module (simulated or real). Partner teams must conform to this schema to enable seamless integration.",
+  "version": "1.0.0",
+  "type": "object",
+  "properties": {
+    "location_id": {
+      "type": "string",
+      "description": "Unique identifier for the exploration location. Format: MN-LOC-XXXX",
+      "pattern": "^MN-LOC-\\d{4}$",
+      "example": "MN-LOC-0001"
+    },
+    "geological_zone": {
+      "type": "string",
+      "description": "Named geological formation or belt.",
+      "enum": [
+        "Bastar_Craton",
+        "Eastern_Ghats_Belt",
+        "Dhalbhum_Formation",
+        "Chindwara_Belt",
+        "Vizag_Shelf",
+        "REAL_DATA_ZONE"
+      ]
+    },
+    "latitude": {
+      "type": "number",
+      "description": "WGS-84 latitude in decimal degrees.",
+      "minimum": 8.0,
+      "maximum": 36.0
+    },
+    "longitude": {
+      "type": "number",
+      "description": "WGS-84 longitude in decimal degrees.",
+      "minimum": 68.0,
+      "maximum": 98.0
+    },
+    "rock_type": {
+      "type": "string",
+      "description": "Host rock type at the survey location."
+    },
+    "exploration_stage": {
+      "type": "string",
+      "description": "Current exploration maturity stage.",
+      "enum": [
+        "Greenfield",
+        "Prospect",
+        "Scout Drilling",
+        "Advanced Drilling",
+        "Pre-feasibility"
+      ]
+    },
+    "depth_to_ore_m": {
+      "type": "number",
+      "description": "Estimated depth to economic ore body, in metres.",
+      "minimum": 0.0
+    },
+    "iron_content_pct": {
+      "type": "number",
+      "description": "Iron (Fe) content in percent by weight.",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "manganese_grade_pct": {
+      "type": "number",
+      "description": "Manganese (Mn) grade in percent by weight.",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "magnetic_intensity_nT": {
+      "type": "number",
+      "description": "Measured total magnetic intensity in nanotesla (nT).",
+      "minimum": 0.0
+    },
+    "prospectivity_score": {
+      "type": "number",
+      "description": "Composite prospectivity score (0–100). Higher is better.",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "estimated_tonnage_Mt": {
+      "type": "number",
+      "description": "Estimated ore tonnage in million metric tonnes.",
+      "minimum": 0.0
+    },
+    "resource_uncertainty_pct": {
+      "type": "number",
+      "description": "Percentage uncertainty in the resource estimate. 0 = fully certain, 100 = maximum uncertainty.",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "predicted_production_kt_yr": {
+      "type": "number",
+      "description": "Forecast annual production in kilo-tonnes per year.",
+      "minimum": 0.0
+    },
+    "expected_demand_kt_yr": {
+      "type": "number",
+      "description": "Regional annual demand estimate in kilo-tonnes per year.",
+      "minimum": 0.0
+    },
+    "supply_risk_flag": {
+      "type": "integer",
+      "description": "Binary flag: 1 if expected demand exceeds predicted production, 0 otherwise.",
+      "enum": [0, 1]
+    },
+    "data_source": {
+      "type": "string",
+      "description": "Provenance label. Use 'SIMULATED', 'SYNTHETIC', or the originating module name.",
+      "examples": ["SIMULATED", "SYNTHETIC", "RS_MODULE", "GEOCHEMISTRY_MODULE"]
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO-8601 UTC timestamp of record creation.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+  },
+  "required": [
+    "location_id",
+    "latitude",
+    "longitude",
+    "manganese_grade_pct",
+    "prospectivity_score",
+    "estimated_tonnage_Mt",
+    "resource_uncertainty_pct",
+    "data_source"
+  ],
+  "additionalProperties": true,
+  "_integration_notes": {
+    "how_to_integrate": "Save partner module output as a CSV with the required columns. Place it in data/real/ and set data_source to the originating module name. The pipeline will auto-detect and merge it.",
+    "optional_columns": "Columns not in 'required' are optional but recommended for full analysis coverage.",
+    "coordinate_system": "All coordinates must be WGS-84 decimal degrees.",
+    "units": {
+      "grade": "percent by weight (%)",
+      "tonnage": "million metric tonnes (Mt)",
+      "production_demand": "kilo-tonnes per year (kt/yr)",
+      "depth": "metres (m)",
+      "magnetic": "nanotesla (nT)"
+    }
+  }
+}

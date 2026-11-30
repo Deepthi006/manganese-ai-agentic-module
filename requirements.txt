@@ -1,0 +1,13 @@
+# Runtime dependencies — dashboard, six agents, orchestrator, decision engines, Bharveli adapter,
+# synthetic-data validation report. This is the file hosting platforms install.
+#
+# Verified (clean environment, Python 3.11): see DEPLOYMENT_CHECKLIST.md for the exact resolved versions.
+# NOT included on purpose:
+#   - Stage 2 generation (sdv, ctgan → torch): needs NumPy < 2 and its own environment → requirements-stage2.txt
+#   - tests (pytest) → requirements-dev.txt
+#   - packages that no code imports (anthropic, python-dotenv, pydantic, fpdf2, openpyxl, tqdm, scikit-learn)
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.13,<2
+plotly>=5.24,<7      # the Bharveli map uses go.Scattermap (added in plotly 5.24)
+streamlit>=1.40,<2   # st.navigation / st.Page / st.segmented_control

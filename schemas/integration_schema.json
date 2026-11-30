@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manganese AI Capstone — Partner Module Integration Schema",
+  "description": "Specifies how outputs from partner modules (Remote Sensing, Geochemistry, Geophysics, Socio-Economic) are mapped to the common internal schema used by this Agentic AI module.",
+  "version": "1.0.0",
+  "partner_modules": {
+    "module_1_remote_sensing": {
+      "description": "Satellite / drone-derived spectral and structural features.",
+      "expected_columns": [
+        "location_id",
+        "latitude",
+        "longitude",
+        "ndvi",
+        "spectral_mn_index",
+        "structural_lineament_density",
+        "lithological_class",
+        "data_source"
+      ],
+      "mapping_to_internal_schema": {
+        "spectral_mn_index": "→ contributes to prospectivity_score",
+        "lithological_class": "→ used as rock_type if rock_type absent",
+        "structural_lineament_density": "→ stored as additional feature"
+      },
+      "file_drop_location": "data/real/remote_sensing/",
+      "example_filename": "rs_module_output.csv"
+    },
+    "module_2_geochemistry": {
+      "description": "Soil / rock geochemical assay results.",
+      "expected_columns": [
+        "location_id",
+        "latitude",
+        "longitude",
+        "mn_ppm",
+        "fe_ppm",
+        "co_ppm",
+        "ni_ppm",
+        "sample_type",
+        "data_source"
+      ],
+      "mapping_to_internal_schema": {
+        "mn_ppm": "→ manganese_grade_pct (divide by 10000 for % conversion)",
+        "fe_ppm": "→ iron_content_pct (divide by 10000 for % conversion)"
+      },
+      "file_drop_location": "data/real/geochemistry/",
+      "example_filename": "geochem_module_output.csv"
+    },
+    "module_3_geophysics": {
+      "description": "Magnetic and gravity survey measurements.",
+      "expected_columns": [
+        "location_id",
+        "latitude",
+        "longitude",
+        "total_magnetic_intensity_nT",
+        "bouguer_anomaly_mGal",
+        "depth_estimate_m",
+        "data_source"
+      ],
+      "mapping_to_internal_schema": {
+        "total_magnetic_intensity_nT": "→ magnetic_intensity_nT",
+        "depth_estimate_m": "→ depth_to_ore_m"
+      },
+      "file_drop_location": "data/real/geophysics/",
+      "example_filename": "geophysics_module_output.csv"
+    },
+    "module_4_socioeconomic": {
+      "description": "Demand, logistics and market risk data.",
+      "expected_columns": [
+        "location_id",
+        "district",
+        "state",
+        "annual_demand_kt",
+        "logistics_cost_index",
+        "regulatory_risk_score",
+        "market_price_usd_per_tonne",
+        "data_source"
+      ],
+      "mapping_to_internal_schema": {
+        "annual_demand_kt": "→ expected_demand_kt_yr",
+        "regulatory_risk_score": "→ contributes to supply_risk_flag calculation"
+      },
+      "file_drop_location": "data/real/socioeconomic/",
+      "example_filename": "socioeconomic_module_output.csv"
+    }
+  },
+  "integration_procedure": {
+    "step_1": "Obtain CSV files from each partner module.",
+    "step_2": "Drop files into the declared file_drop_location directory.",
+    "step_3": "Run the data integration loader: python data_generation/integrate_real_data.py",
+    "step_4": "The loader validates against input_schema.json and merges with the simulated base dataset.",
+    "step_5": "All agents and the dashboard will automatically use the merged dataset.",
+    "note": "If a column required by this module is absent in the partner CSV, the pipeline will fall back to simulated values and log a warning."
+  }
+}

@@ -1,0 +1,6 @@
+# Store data and generated outputs byte-for-byte (their SHA-256 checksums appear in provenance and reports).
+incoming_team_data/** -text
+data/** -text
+outputs/** -text
+*.png binary
+*.pkl binary

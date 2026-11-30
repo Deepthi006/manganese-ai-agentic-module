@@ -1,0 +1,387 @@
+{
+  "stage": "Stage 2 \u2014 Synthetic Data Generation",
+  "run_timestamp": "2026-11-30T07:55:18Z",
+  "synthesizer": "ZoneHierarchicalGaussianCopula (per-zone GaussianCopula on pooled grade-cluster and rock-effect transforms)",
+  "strategy": "zone_hierarchical",
+  "n_original": 500,
+  "n_synthetic": 500,
+  "random_seed": 42,
+  "sdv_overall_score": 92.66,
+  "statistics_comparison": [
+    {
+      "feature": "latitude",
+      "orig_mean": 19.8856,
+      "syn_mean": 19.9356,
+      "mean_diff_pct": 0.25,
+      "orig_std": 3.0303,
+      "syn_std": 3.08,
+      "orig_min": 12.0099,
+      "syn_min": 12.0372,
+      "orig_max": 23.9894,
+      "syn_max": 23.9738
+    },
+    {
+      "feature": "longitude",
+      "orig_mean": 82.4687,
+      "syn_mean": 82.3956,
+      "mean_diff_pct": 0.09,
+      "orig_std": 2.7271,
+      "syn_std": 2.7575,
+      "orig_min": 78.0064,
+      "syn_min": 78.0116,
+      "orig_max": 87.4917,
+      "syn_max": 87.4841
+    },
+    {
+      "feature": "depth_to_ore_m",
+      "orig_mean": 66.5313,
+      "syn_mean": 67.1507,
+      "mean_diff_pct": 0.93,
+      "orig_std": 35.247,
+      "syn_std": 36.1442,
+      "orig_min": 6.17,
+      "syn_min": 8.62,
+      "orig_max": 159.48,
+      "syn_max": 150.6
+    },
+    {
+      "feature": "iron_content_pct",
+      "orig_mean": 18.3471,
+      "syn_mean": 18.553,
+      "mean_diff_pct": 1.12,
+      "orig_std": 7.7526,
+      "syn_std": 7.7758,
+      "orig_min": 2.674,
+      "syn_min": 3.605,
+      "orig_max": 37.56,
+      "syn_max": 35.539
+    },
+    {
+      "feature": "manganese_grade_pct",
+      "orig_mean": 23.7403,
+      "syn_mean": 23.7138,
+      "mean_diff_pct": 0.11,
+      "orig_std": 6.8096,
+      "syn_std": 6.8567,
+      "orig_min": 13.162,
+      "syn_min": 13.393,
+      "orig_max": 31.945,
+      "syn_max": 31.917
+    },
+    {
+      "feature": "magnetic_intensity_nT",
+      "orig_mean": 238.3297,
+      "syn_mean": 235.2645,
+      "mean_diff_pct": 1.29,
+      "orig_std": 123.7055,
+      "syn_std": 118.1592,
+      "orig_min": 20.0,
+      "syn_min": 23.28,
+      "orig_max": 603.3,
+      "syn_max": 552.59
+    },
+    {
+      "feature": "prospectivity_score",
+      "orig_mean": 39.8502,
+      "syn_mean": 39.8341,
+      "mean_diff_pct": 0.04,
+      "orig_std": 10.3023,
+      "syn_std": 10.0839,
+      "orig_min": 13.11,
+      "syn_min": 15.047,
+      "orig_max": 66.008,
+      "syn_max": 64.578
+    },
+    {
+      "feature": "estimated_tonnage_Mt",
+      "orig_mean": 6.7557,
+      "syn_mean": 7.0725,
+      "mean_diff_pct": 4.69,
+      "orig_std": 8.0262,
+      "syn_std": 6.5318,
+      "orig_min": 0.1327,
+      "syn_min": 0.1834,
+      "orig_max": 63.4406,
+      "syn_max": 38.3284
+    },
+    {
+      "feature": "resource_uncertainty_pct",
+      "orig_mean": 42.2231,
+      "syn_mean": 41.5418,
+      "mean_diff_pct": 1.61,
+      "orig_std": 20.5096,
+      "syn_std": 21.6919,
+      "orig_min": 5.03,
+      "syn_min": 5.45,
+      "orig_max": 79.84,
+      "syn_max": 79.79
+    },
+    {
+      "feature": "predicted_production_kt_yr",
+      "orig_mean": 309.6031,
+      "syn_mean": 311.8068,
+      "mean_diff_pct": 0.71,
+      "orig_std": 364.0554,
+      "syn_std": 286.5746,
+      "orig_min": 5.867,
+      "syn_min": 11.171,
+      "orig_max": 2622.421,
+      "syn_max": 1680.391
+    },
+    {
+      "feature": "expected_demand_kt_yr",
+      "orig_mean": 341.9716,
+      "syn_mean": 401.6362,
+      "mean_diff_pct": 17.45,
+      "orig_std": 279.3237,
+      "syn_std": 327.2683,
+      "orig_min": 50.0,
+      "syn_min": 50.0,
+      "orig_max": 1845.586,
+      "syn_max": 1521.213
+    }
+  ],
+  "zone_statistics": {
+    "available": true,
+    "zones": {
+      "Bastar_Craton": {
+        "orig_n": 153,
+        "syn_n": 153,
+        "orig_mean_grade": 26.187,
+        "syn_mean_grade": 26.265,
+        "mean_diff_pp": 0.078,
+        "orig_se": 0.489,
+        "within_3se": true,
+        "orig_high_share": 0.745,
+        "syn_high_share": 0.745,
+        "high_share_diff": 0.0
+      },
+      "Chindwara_Belt": {
+        "orig_n": 79,
+        "syn_n": 79,
+        "orig_mean_grade": 21.015,
+        "syn_mean_grade": 20.971,
+        "mean_diff_pp": -0.045,
+        "orig_se": 0.752,
+        "within_3se": true,
+        "orig_high_share": 0.367,
+        "syn_high_share": 0.367,
+        "high_share_diff": 0.0
+      },
+      "Dhalbhum_Formation": {
+        "orig_n": 109,
+        "syn_n": 109,
+        "orig_mean_grade": 23.321,
+        "syn_mean_grade": 23.341,
+        "mean_diff_pp": 0.02,
+        "orig_se": 0.666,
+        "within_3se": true,
+        "orig_high_share": 0.532,
+        "syn_high_share": 0.532,
+        "high_share_diff": 0.0
+      },
+      "Eastern_Ghats_Belt": {
+        "orig_n": 114,
+        "syn_n": 114,
+        "orig_mean_grade": 24.052,
+        "syn_mean_grade": 23.85,
+        "mean_diff_pp": -0.203,
+        "orig_se": 0.634,
+        "within_3se": true,
+        "orig_high_share": 0.605,
+        "syn_high_share": 0.605,
+        "high_share_diff": 0.0
+      },
+      "Vizag_Shelf": {
+        "orig_n": 45,
+        "syn_n": 45,
+        "orig_mean_grade": 20.429,
+        "syn_mean_grade": 20.416,
+        "mean_diff_pp": -0.013,
+        "orig_se": 0.915,
+        "within_3se": true,
+        "orig_high_share": 0.311,
+        "syn_high_share": 0.311,
+        "high_share_diff": 0.0
+      }
+    },
+    "orig_ranking": [
+      "Bastar_Craton",
+      "Eastern_Ghats_Belt",
+      "Dhalbhum_Formation",
+      "Chindwara_Belt",
+      "Vizag_Shelf"
+    ],
+    "syn_ranking": [
+      "Bastar_Craton",
+      "Eastern_Ghats_Belt",
+      "Dhalbhum_Formation",
+      "Chindwara_Belt",
+      "Vizag_Shelf"
+    ],
+    "spearman_zone_mean_rank": 1.0,
+    "top_zone_match": true,
+    "bottom_two_match": true,
+    "mean_abs_zone_mean_error_pp": 0.071,
+    "coords_inside_orig_zone_range_pct": 100.0,
+    "rows_outside_orig_zone_ranges": 0,
+    "boundary_mass_pct": 1.6
+  },
+  "rock_statistics": {
+    "available": true,
+    "rocks": {
+      "Banded Iron Formation (BIF)": {
+        "orig_n": 151,
+        "syn_n": 132,
+        "orig_magnetic_mean": 342.375,
+        "syn_magnetic_mean": 341.424,
+        "magnetic_se": 7.012,
+        "magnetic_within_3se": true,
+        "orig_prospectivity_mean": 43.939,
+        "syn_prospectivity_mean": 43.48,
+        "prospectivity_se": 0.774,
+        "prospectivity_within_3se": true
+      },
+      "Ferruginous Quartzite": {
+        "orig_n": 69,
+        "syn_n": 54,
+        "orig_magnetic_mean": 146.52,
+        "syn_magnetic_mean": 162.155,
+        "magnetic_se": 7.425,
+        "magnetic_within_3se": true,
+        "orig_prospectivity_mean": 35.265,
+        "syn_prospectivity_mean": 35.741,
+        "prospectivity_se": 1.066,
+        "prospectivity_within_3se": true
+      },
+      "Gneiss": {
+        "orig_n": 22,
+        "syn_n": 25,
+        "orig_magnetic_mean": 116.022,
+        "syn_magnetic_mean": 97.703,
+        "magnetic_se": 12.576,
+        "magnetic_within_3se": true,
+        "orig_prospectivity_mean": 35.063,
+        "syn_prospectivity_mean": 35.741,
+        "prospectivity_se": 1.824,
+        "prospectivity_within_3se": true
+      },
+      "Gondite": {
+        "orig_n": 75,
+        "syn_n": 76,
+        "orig_magnetic_mean": 360.607,
+        "syn_magnetic_mean": 358.367,
+        "magnetic_se": 9.808,
+        "magnetic_within_3se": true,
+        "orig_prospectivity_mean": 45.795,
+        "syn_prospectivity_mean": 44.409,
+        "prospectivity_se": 1.091,
+        "prospectivity_within_3se": true
+      },
+      "Laterite": {
+        "orig_n": 99,
+        "syn_n": 114,
+        "orig_magnetic_mean": 150.172,
+        "syn_magnetic_mean": 157.663,
+        "magnetic_se": 6.029,
+        "magnetic_within_3se": true,
+        "orig_prospectivity_mean": 35.934,
+        "syn_prospectivity_mean": 37.009,
+        "prospectivity_se": 0.981,
+        "prospectivity_within_3se": true
+      },
+      "Metasediment": {
+        "orig_n": 33,
+        "syn_n": 35,
+        "orig_magnetic_mean": 153.553,
+        "syn_magnetic_mean": 170.597,
+        "magnetic_se": 10.864,
+        "magnetic_within_3se": true,
+        "orig_prospectivity_mean": 38.233,
+        "syn_prospectivity_mean": 39.564,
+        "prospectivity_se": 1.354,
+        "prospectivity_within_3se": true
+      },
+      "Phyllite with Mn-oxide": {
+        "orig_n": 51,
+        "syn_n": 64,
+        "orig_magnetic_mean": 153.414,
+        "syn_magnetic_mean": 159.14,
+        "magnetic_se": 7.374,
+        "magnetic_within_3se": true,
+        "orig_prospectivity_mean": 35.917,
+        "syn_prospectivity_mean": 37.114,
+        "prospectivity_se": 1.417,
+        "prospectivity_within_3se": true
+      }
+    },
+    "high_magnetic_rocks": [
+      "Banded Iron Formation (BIF)",
+      "Gondite"
+    ],
+    "orig_corr_highmag_group_magnetic": 0.8091,
+    "syn_corr_highmag_group_magnetic": 0.8033,
+    "grade_ks_stat": 0.044,
+    "orig_corr_grade_prospectivity": 0.7198,
+    "syn_corr_grade_prospectivity": 0.7424,
+    "grade_gap": [
+      18.386,
+      26.838
+    ],
+    "syn_grade_gap_share_pct": 0.0,
+    "orig_within_cluster_corr_grade_iron": {
+      "low": -1.0,
+      "high": -1.0
+    },
+    "syn_within_cluster_corr_grade_iron": {
+      "low": -0.966,
+      "high": -0.9805
+    },
+    "informational": {
+      "magnetic_sd_by_rock": {
+        "Banded Iron Formation (BIF)": {
+          "orig": 86.16,
+          "syn": 81.1
+        },
+        "Ferruginous Quartzite": {
+          "orig": 61.67,
+          "syn": 57.07
+        },
+        "Gneiss": {
+          "orig": 58.99,
+          "syn": 59.14
+        },
+        "Gondite": {
+          "orig": 84.94,
+          "syn": 89.18
+        },
+        "Laterite": {
+          "orig": 59.99,
+          "syn": 52.18
+        },
+        "Metasediment": {
+          "orig": 62.41,
+          "syn": 75.16
+        },
+        "Phyllite with Mn-oxide": {
+          "orig": 52.66,
+          "syn": 48.41
+        }
+      },
+      "prospectivity_high_minus_low": {
+        "orig": 14.745,
+        "syn": 14.895
+      }
+    }
+  },
+  "ctgan_comparison": {},
+  "output_files": {
+    "synthetic_csv": "data/synthetic/manganese_synthetic_dataset.csv",
+    "distribution_plot": "outputs/stage2_plots/distribution_comparison.png",
+    "heatmap_plot": "outputs/stage2_plots/correlation_heatmaps.png",
+    "categorical_plot": "outputs/stage2_plots/categorical_comparison.png",
+    "quality_summary_plot": "outputs/stage2_plots/quality_summary.png",
+    "comparison_table_csv": "outputs/stage2_plots/statistics_comparison.csv"
+  },
+  "disclaimer": "ALL SYNTHETIC RECORDS are generated from a SIMULATED seed dataset. They do NOT represent real geological field observations. High statistical similarity to the seed does not imply geological validity. Real field validation is required before operational use."
+}

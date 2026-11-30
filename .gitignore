@@ -1,0 +1,32 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+venv*/
+.env
+.env.*
+
+# Runtime state (recreated automatically)
+outputs/human_review/
+outputs/reports/orchestration_report_TEST-*.json
+
+# Team archive: 584 MB. Only the six files the app reads are versioned/deployed
+# (see DEPLOYMENT_CHECKLIST.md §3); everything else stays local.
+incoming_team_data/**
+!incoming_team_data/
+!incoming_team_data/README.md
+!incoming_team_data/processed/
+!incoming_team_data/processed/vectors/
+!incoming_team_data/processed/vectors/prospectivity_targets.geojson
+!incoming_team_data/manifests/
+!incoming_team_data/manifests/dataset_manifest.json
+!incoming_team_data/qa_reports/
+!incoming_team_data/qa_reports/d1_qc_report.json
+!incoming_team_data/reference/
+!incoming_team_data/reference/osm_quarries.json
+!incoming_team_data/reference/production_panel.csv
+!incoming_team_data/reference/resource_reference.json
+
+# Submission package is a separate deliverable
+final_submission/

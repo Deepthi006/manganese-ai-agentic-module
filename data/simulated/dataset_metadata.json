@@ -1,0 +1,48 @@
+{
+  "project": "Multimodal AI-Based Manganese Exploration",
+  "module": "Agentic AI & Generative AI",
+  "stage": "Stage 1 \u2014 Simulated Dataset",
+  "disclaimer": "ALL RECORDS ARE ARTIFICIALLY GENERATED for academic and demonstration purposes only. They do NOT represent real geological surveys, verified mineral deposits, or mining claims.",
+  "generation_timestamp": "2026-11-14T05:49:24Z",
+  "random_seed": 42,
+  "total_records": 500,
+  "columns": [
+    "location_id",
+    "geological_zone",
+    "latitude",
+    "longitude",
+    "rock_type",
+    "exploration_stage",
+    "depth_to_ore_m",
+    "iron_content_pct",
+    "manganese_grade_pct",
+    "magnetic_intensity_nT",
+    "prospectivity_score",
+    "estimated_tonnage_Mt",
+    "resource_uncertainty_pct",
+    "predicted_production_kt_yr",
+    "expected_demand_kt_yr",
+    "supply_risk_flag",
+    "data_source",
+    "generated_at",
+    "simulation_seed"
+  ],
+  "geological_zones": [
+    "Bastar_Craton",
+    "Eastern_Ghats_Belt",
+    "Dhalbhum_Formation",
+    "Chindwara_Belt",
+    "Vizag_Shelf"
+  ],
+  "quality_checks": {
+    "no_null_values": "PASSED",
+    "mn_grade_valid_range": "PASSED",
+    "iron_content_valid_range": "PASSED",
+    "prospectivity_valid_range": "PASSED",
+    "uncertainty_valid_range": "PASSED",
+    "all_records_labelled_simulated": "PASSED",
+    "positive_tonnage": "PASSED",
+    "latitude_in_india": "PASSED",
+    "longitude_in_india": "PASSED"
+  }
+}
