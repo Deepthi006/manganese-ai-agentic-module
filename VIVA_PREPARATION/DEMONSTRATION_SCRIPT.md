@@ -7,7 +7,7 @@
    cd <path-to>\Manganese_AI_Capstone
    python -m streamlit run app.py
    ```
-3. Open http://localhost:8501. Internet is needed only for the dark map tiles; polygons still draw without it.
+3. Open http://localhost:8501. Internet is needed only for the OpenStreetMap background tiles; polygons still draw without it.
 4. Open **Bharveli Exploration Map** once so the six agents' real run is cached (takes < 1 second).
 
 ---

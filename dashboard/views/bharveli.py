@@ -99,7 +99,7 @@ def render() -> None:
         from dashboard.views.real_pages import explain_box
         explain_box("Bharveli exploration map",
                     "All 15 real exploration-target polygons produced by the team prospectivity model for the "
-                    "Bharveli / Balaghat study area (5 km around the MOIL working), on a dark street basemap.",
+                    "Bharveli / Balaghat study area (5 km around the MOIL working), on the OpenStreetMap street map (roads, settlements, rivers, land use).",
                     "Fill colour = team priority: teal high, amber medium, grey low. Orange = the target selected "
                     "above. Orange outline = known MOIL Bharveli working.",
                     "Polygons = target outlines from the GeoJSON (MultiPolygon/Polygon, WGS84). Dots = target "

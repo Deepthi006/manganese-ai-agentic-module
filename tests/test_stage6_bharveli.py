@@ -105,18 +105,24 @@ class TestBharveliCharts:
         assert all(isinstance(t, go.Scattermap) for t in fig.data)
         assert len(fig.data[-1].lat) == 15
 
-    def test_map_basemap_safe_in_frames(self, data):
-        """Regression: the basemap credit links must open in a new tab (Streamlit Cloud runs apps in a frame;
+    def test_map_basemap_osm_no_key_frame_safe(self, data):
+        """Regression: basemap = Plotly's built-in OpenStreetMap style (no API key; CARTO raster tiles now return
+        'API KEY REQUIRED'), whose credit link opens in a new tab (Streamlit Cloud runs apps in a frame and
         www.openstreetmap.org refuses to load inside frames)."""
-        import re
+        import pathlib
+        import streamlit
         fig = charts.target_map(data["targets"], data["polygons"], bs.load_context()["workings"], selected="TGT_001")
         m = fig.layout.map
-        assert m.style == "white-bg"                                    # no remote vector style with bare links
-        assert len(m.layers) == 1 and m.layers[0].sourcetype == "raster" and m.layers[0].below == "traces"
-        assert all(u.startswith("https://") and "basemaps.cartocdn.com/dark_all/" in u for u in m.layers[0].source)
-        links = re.findall(r"<a [^>]*>", m.layers[0].sourceattribution)
-        assert links and all('target="_blank"' in a for a in links)
-        assert "OpenStreetMap" in m.layers[0].sourceattribution and "CARTO" in m.layers[0].sourceattribution
+        assert m.style == "open-street-map" and not m.layers
+        assert "cartocdn" not in fig.to_json() and "carto-darkmatter" not in fig.to_json()
+        assert fig.data[-1].textfont.color == charts.TARGET_LABEL_COLOR        # dark labels on the light map
+        # the plotly.js bundled in Streamlit's frontend defines this style with a new-tab credit link
+        bundle = next((p for p in (pathlib.Path(streamlit.__file__).parent / "static").rglob("*.js")
+                       if "plotly-osm-tiles" in p.read_text(encoding="utf-8", errors="ignore")), None)
+        if bundle is None:
+            pytest.skip("Streamlit frontend bundle with plotly.js not found")
+        js = bundle.read_text(encoding="utf-8", errors="ignore")
+        assert 'target="_blank" href="https://www.openstreetmap.org/copyright"' in js
         # targets unchanged: 15 polygons + centroid layer with all 15 labels at the real coordinates
         cen = fig.data[-1]
         assert list(cen.text) == data["targets"].target_id.tolist()

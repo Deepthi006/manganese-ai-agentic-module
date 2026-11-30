@@ -238,19 +238,13 @@ def stacked_counts(groups: dict, count_key: str, order: list, color_map: dict, t
 # ---------------------------------------------------------------------------
 PRIORITY_COLORS = {"high": PALETTE["teal"], "medium": PALETTE["amber"], "low": PALETTE["slate"]}
 
-# Basemap: CARTO "Dark Matter" raster tiles (OpenStreetMap data) on Plotly's blank built-in "white-bg" style,
-# which also supplies the fonts for the target labels. The remote "carto-darkmatter" vector style was replaced
-# because its attribution link has no target="_blank": on Streamlit Community Cloud (the app runs inside a
-# frame) clicking it loaded www.openstreetmap.org inside the app frame -> "refused to connect"
-# (OSM sends X-Frame-Options: SAMEORIGIN). The required credit is kept; its links now open in a new tab.
-BASEMAP_STYLE = "white-bg"
-BASEMAP_TILES = [f"https://{s}.basemaps.cartocdn.com/dark_all/{{z}}/{{x}}/{{y}}.png" for s in "abcd"]
-BASEMAP_ATTRIBUTION = (
-    '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">'
-    'OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" '
-    'rel="noopener noreferrer">CARTO</a>')
-BASEMAP_LAYER = dict(below="traces", sourcetype="raster", source=BASEMAP_TILES,
-                     sourceattribution=BASEMAP_ATTRIBUTION)
+# Basemap: Plotly's built-in "open-street-map" style — standard OpenStreetMap raster tiles (roads, settlements,
+# land use), no API key, bundled in Streamlit's own plotly.js, with its credit link opening in a new tab.
+# History: the remote "carto-darkmatter" vector style had a credit link without target="_blank" (on Streamlit
+# Community Cloud, which runs apps in a frame, it loaded www.openstreetmap.org inside the frame -> "refused to
+# connect"); CARTO raster tiles then turned out to require an API key ("API KEY REQUIRED" placeholder tiles).
+BASEMAP_STYLE = "open-street-map"
+TARGET_LABEL_COLOR = PALETTE["bg"]   # dark navy labels: legible on the light OSM map
 
 
 def _rgba(hex_color: str, alpha: float) -> str:
@@ -286,13 +280,13 @@ def target_map(targets: pd.DataFrame, polygons: dict, workings: Optional[list] =
         marker=dict(size=[14 if i == selected else 9 for i in targets.target_id],
                     color=[PALETTE["orange"] if i == selected else PRIORITY_COLORS.get(str(p).lower(), PALETTE["slate"])
                            for i, p in zip(targets.target_id, targets.priority)]),
-        text=targets.target_id, textposition="top right", textfont=dict(color=PALETTE["text"], size=11),
+        text=targets.target_id, textposition="top right", textfont=dict(color=TARGET_LABEL_COLOR, size=11),
         customdata=targets[["rank", "score", "area_ha", "uncertainty", "dist_to_known_working_m", "priority"]].values,
         hovertemplate=("<b>%{text}</b> (rank %{customdata[0]})<br>score %{customdata[1]:.4f} · priority %{customdata[5]}"
                        "<br>area %{customdata[2]:.2f} ha · uncertainty %{customdata[3]:.4f}"
                        "<br>distance to known working %{customdata[4]:.0f} m<extra></extra>"),
         name="Target centroids"))
-    fig.update_layout(map=dict(style=BASEMAP_STYLE, layers=[BASEMAP_LAYER], zoom=12.2,
+    fig.update_layout(map=dict(style=BASEMAP_STYLE, zoom=12.2,
                                center=dict(lat=float(targets.centroid_lat.mean()), lon=float(targets.centroid_lon.mean()))))
     fig = style(fig, title, height=560)
     fig.update_layout(margin=dict(l=0, r=0, t=40 if title else 0, b=0),

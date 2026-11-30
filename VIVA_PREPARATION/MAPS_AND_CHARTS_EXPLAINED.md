@@ -9,12 +9,13 @@ Label rule used everywhere: **REAL BHARVELI DATA** (teal badge), **SIMULATED DAT
 
 ### M1. Bharveli Exploration Map (page *Bharveli Exploration Map*, tab *Map & targets*)
 - **Shows:** all 15 real target polygons in the Bharveli study area (5 km around the MOIL mine, Balaghat, MP),
-  on a dark street basemap; centroid dots with labels.
+  on the OpenStreetMap street map; centroid dots with dark labels.
 - **Colours:** teal = team priority *high*, amber = *medium*, grey = *low*; orange fill = the selected target;
   orange outline = known MOIL Bharveli working (OpenStreetMap way 101272720).
-- **Basemap:** CARTO "Dark Matter" raster tiles (map data © OpenStreetMap contributors © CARTO), shown with
-  Plotly. The credit in the map corner opens in a new browser tab — it is never loaded inside the app,
-  because openstreetmap.org refuses to be displayed inside another site's frame.
+- **Basemap:** the standard OpenStreetMap map (Plotly's built-in `open-street-map` style, no API key):
+  roads (SH47, NH543), Balaghat town, Bharveli village, the railway, the Wainganga river and forest areas are
+  visible behind the targets. © OpenStreetMap contributors — the credit in the map corner opens in a new tab
+  (openstreetmap.org refuses to be displayed inside another site's frame).
 - **Values:** hover a dot → rank, score, area (ha), uncertainty, distance to the working. Exact centroid
   coordinates are in the table under the map (e.g. TGT_001 at 21.84940 N, 80.23728 E).
 - **Conclude:** where the model's highest-relative-prospectivity areas are, and that most lie close to the
