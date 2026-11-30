@@ -105,6 +105,24 @@ class TestBharveliCharts:
         assert all(isinstance(t, go.Scattermap) for t in fig.data)
         assert len(fig.data[-1].lat) == 15
 
+    def test_map_basemap_safe_in_frames(self, data):
+        """Regression: the basemap credit links must open in a new tab (Streamlit Cloud runs apps in a frame;
+        www.openstreetmap.org refuses to load inside frames)."""
+        import re
+        fig = charts.target_map(data["targets"], data["polygons"], bs.load_context()["workings"], selected="TGT_001")
+        m = fig.layout.map
+        assert m.style == "white-bg"                                    # no remote vector style with bare links
+        assert len(m.layers) == 1 and m.layers[0].sourcetype == "raster" and m.layers[0].below == "traces"
+        assert all(u.startswith("https://") and "basemaps.cartocdn.com/dark_all/" in u for u in m.layers[0].source)
+        links = re.findall(r"<a [^>]*>", m.layers[0].sourceattribution)
+        assert links and all('target="_blank"' in a for a in links)
+        assert "OpenStreetMap" in m.layers[0].sourceattribution and "CARTO" in m.layers[0].sourceattribution
+        # targets unchanged: 15 polygons + centroid layer with all 15 labels at the real coordinates
+        cen = fig.data[-1]
+        assert list(cen.text) == data["targets"].target_id.tolist()
+        assert list(cen.lat) == data["targets"].centroid_lat.tolist() and list(cen.lon) == data["targets"].centroid_lon.tolist()
+        assert sum(1 for t in fig.data if t.fill == "toself" and t.name.startswith("TGT_")) == 15
+
     def test_ranking_chart(self, data):
         fig = charts.target_ranking(data["targets"])
         assert len(fig.data[0].x) == 15 and list(fig.data[0].y)[-1] == "TGT_001"

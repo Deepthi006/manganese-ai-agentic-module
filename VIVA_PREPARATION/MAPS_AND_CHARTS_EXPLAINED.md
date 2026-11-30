@@ -12,6 +12,9 @@ Label rule used everywhere: **REAL BHARVELI DATA** (teal badge), **SIMULATED DAT
   on a dark street basemap; centroid dots with labels.
 - **Colours:** teal = team priority *high*, amber = *medium*, grey = *low*; orange fill = the selected target;
   orange outline = known MOIL Bharveli working (OpenStreetMap way 101272720).
+- **Basemap:** CARTO "Dark Matter" raster tiles (map data © OpenStreetMap contributors © CARTO), shown with
+  Plotly. The credit in the map corner opens in a new browser tab — it is never loaded inside the app,
+  because openstreetmap.org refuses to be displayed inside another site's frame.
 - **Values:** hover a dot → rank, score, area (ha), uncertainty, distance to the working. Exact centroid
   coordinates are in the table under the map (e.g. TGT_001 at 21.84940 N, 80.23728 E).
 - **Conclude:** where the model's highest-relative-prospectivity areas are, and that most lie close to the
